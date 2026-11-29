@@ -8,3 +8,15 @@ description = "Educational games & HTML experiments."
 
 [vendored]
 page-foot = { src = "app/webapp/static/_vendored/page-foot", sha = "35c1f11348e100fa6b5da487411424c6d6ced43c", dest = "_vendored/page-foot" }
+ratchet_baseline = { src = "scripts/ratchet_baseline.py", sha = "d650fd33d779c20a27a13456156b87924b6c097c", dest = "scripts/ratchet_baseline.py" }
+fleet_glossary = { src = "docs/fleet-glossary.md", sha = "d650fd33d779c20a27a13456156b87924b6c097c", dest = "docs/fleet-glossary.md" }
+glossary_ratchet = { src = "scripts/glossary_ratchet.py", sha = "d650fd33d779c20a27a13456156b87924b6c097c", dest = "scripts/glossary_ratchet.py" }
+run_ratchets = { src = "scripts/run_ratchets.py", sha = "d650fd33d779c20a27a13456156b87924b6c097c", dest = "scripts/run_ratchets.py" }
+
+# [glossary_ratchet] -- scripts/glossary_ratchet.py fails when a tracked file gains a word the
+# fleet glossary (docs/fleet-glossary.md) or GLOSSARY.md lists under _Avoid_, beyond
+# .ratchets/glossary.json, and on a malformed or contradicting glossary entry. Existing uses
+# are baselined and may only shrink. Exit 3 (not confirmed) fails the gate.
+[glossary_ratchet]
+enabled  = true
+baseline = ".ratchets/glossary.json"

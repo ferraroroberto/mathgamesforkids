@@ -1,0 +1,6 @@
+# BEGIN vendored-copies (generated from .fleet.toml [vendored]; edit the manifest, not this block)
+/_vendored/page-foot
+/docs/fleet-glossary.md
+/scripts/glossary_ratchet.py
+/scripts/ratchet_baseline.py
+# END vendored-copies
