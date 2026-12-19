@@ -55,7 +55,7 @@ This repository contains a collection of educational games, mathematical tools, 
 - **Frontend**: HTML5, CSS3, JavaScript (ES6+)
 - **Graphics**: HTML5 Canvas API for 2D rendering
 - **Architecture**: Modular design with external dependencies
-- **Dependencies**: Most games are vanilla; `tetris.html` depends on Tone.js (audio) and Tailwind CSS (layout) + Press Start 2P font (both CDN); `birds_vs_robots.html` depends on Tailwind CSS + Press Start 2P font; `fifteen_puzzle.html` is the only canvas game that is fully dependency-free
+- **Dependencies**: Most games are vanilla; `tetris.html` depends on Tone.js (audio, CDN with an integrity hash) and Tailwind CSS (layout, served from `vendor/`) + Press Start 2P font (CDN); `birds_vs_robots.html` depends on Tailwind CSS (served from `vendor/`) + Press Start 2P font (CDN); `fifteen_puzzle.html` is the only canvas game that is fully dependency-free
 - **Responsive Design**: Mobile-first approach with touch controls
 
 ### Design Principles

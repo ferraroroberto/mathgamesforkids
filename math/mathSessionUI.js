@@ -76,6 +76,18 @@ function createMathSessionUI(options) {
         }
     }
 
+    // Built from nodes and textContent, never innerHTML, so no text can inject markup.
+    function showResult(kind, message) {
+        const box = document.createElement('div');
+        box.className = `${resultClass} ${kind}`;
+        box.textContent = message;
+        el(ids.result).replaceChildren(box);
+    }
+
+    function clearResult() {
+        el(ids.result).replaceChildren();
+    }
+
     function setProgress(fraction) {
         el(ids.progress).style.width = `${fraction * 100}%`;
     }
@@ -85,7 +97,7 @@ function createMathSessionUI(options) {
         el(ids.problem).textContent = problem.problem;
 
         el(ids.answer).value = '';
-        el(ids.result).innerHTML = '';
+        clearResult();
         setInstructions(`Solve the math problem to continue! (1/${exercisesPerSession})`);
         setProgress(0);
 
@@ -105,8 +117,7 @@ function createMathSessionUI(options) {
             const cleanValue = raw.replace(/[^0-9]/g, '');
             const value = parseInt(cleanValue);
             if (isNaN(value) || cleanValue === '') {
-                el(ids.result).innerHTML =
-                    `<div class="${resultClass} incorrect">❌ Please enter a valid number</div>`;
+                showResult('incorrect', '❌ Please enter a valid number');
                 return null;
             }
             return value;
@@ -129,11 +140,9 @@ function createMathSessionUI(options) {
         const result = mathTests.submitMathAnswer(userAnswer);
 
         if (result.isCorrect) {
-            el(ids.result).innerHTML =
-                `<div class="${resultClass} correct">✅ Correct! Well done!</div>`;
+            showResult('correct', '✅ Correct! Well done!');
         } else {
-            el(ids.result).innerHTML =
-                `<div class="${resultClass} incorrect">❌ Wrong! The answer was ${result.correctAnswer}</div>`;
+            showResult('incorrect', `❌ Wrong! The answer was ${result.correctAnswer}`);
         }
 
         setProgress(result.exerciseCount / exercisesPerSession);
@@ -142,7 +151,7 @@ function createMathSessionUI(options) {
             setTimeout(() => {
                 el(ids.problem).textContent = result.nextProblem.problem;
                 el(ids.answer).value = '';
-                el(ids.result).innerHTML = '';
+                clearResult();
                 setInstructions(
                     `Solve the math problem to continue! (${result.exerciseCount + 1}/${exercisesPerSession})`
                 );

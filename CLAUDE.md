@@ -27,7 +27,7 @@ A static, dependency-light collection of browser games, math tools, and HTML exp
 - Games wire their submit button via `addEventListener` against the factory's returned handlers — **no global aliasing**.
 - Canvas games use the standard `update()` → `draw()` → `requestAnimationFrame()` loop and a simple string game-state machine (`'start'`, `'playing'`, `'math'`, `'gameover'`).
 - **Mobile-first**: large touch controls, viewport locked against zoom, 60 FPS target.
-- Dependencies are per-game and **CDN-only** (Tetris: Tone.js + Tailwind + Press Start 2P; Birds vs Robots: Tailwind + Press Start 2P; the rest are vanilla). Keep new games dependency-free unless there's a real need.
+- Dependencies are per-game (Tetris: Tone.js + Tailwind + Press Start 2P; Birds vs Robots: Tailwind + Press Start 2P; the rest are vanilla). A third-party `<script>` is either pinned with an `integrity` hash and `crossorigin="anonymous"`, or served from `vendor/` when its CDN sends no CORS header (Tailwind) — see `vendor/README.md`. Keep new games dependency-free unless there's a real need.
 - **Adding a game:** drop the `.html` in `games/`, wire any math through the shared modules, and link it from `index.html`.
 
 ## Running locally
@@ -49,4 +49,4 @@ Conventional commit prefixes (`feat:` `fix:` `refactor:` `docs:` `chore:`). Neve
 
 Before naming anything, read the fleet glossary (`docs/fleet-glossary.md`) and this repo's `GLOSSARY.md`. The glossary ratchet (`scripts/glossary_ratchet.py`) in the gate fails a new use of a word either lists under _Avoid_.
 
-The gate is `python scripts/run_ratchets.py` (Python 3.11 or newer); run it before shipping.
+The gate is `python scripts/run_ratchets.py` (Python 3.11 or newer); run it before shipping. Its security stage (`docs/security-ratchet.md`) needs `ruff` importable by that interpreter, and `semgrep` and `gitleaks` on `PATH`; the baseline `.ratchets/security.json` is empty, so any new finding fails. `pip-audit` is left out of `tools` because the repo has no Python dependencies. Never put markup built from text into `innerHTML`: set `textContent` or build nodes.
