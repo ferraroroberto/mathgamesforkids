@@ -1,0 +1,2 @@
+# Vendored third-party scripts keep their exact bytes on every checkout.
+vendor/** -text
