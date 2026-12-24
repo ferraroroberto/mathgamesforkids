@@ -6,9 +6,9 @@
 /scripts/ratchet_baseline.py
 /scripts/run_ratchets.py
 /scripts/security_ratchet.py
-/scripts/security_rules.yaml
+/scripts/security_rules/
 /src/safe_outbound.py
 /src/webhook_replay.py
-/tests/security/_security_contract.py
-/tests/security/test_security_contract.py.template
+/tests/api/security/_security_contract.py
+/tests/api/security/test_security_contract.py.template
 # END vendored-copies
